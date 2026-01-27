@@ -10,6 +10,12 @@
 #include <geometry_msgs/PoseWithCovarianceStamped.h>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.h>
 #include <tf2_ros/transform_listener.h>
+#include <pal_navigation_msgs/SetTransform.h>
+
+#include <string>
+#include <memory>
+
+#include <robot_pose/map_frame_transform_handler.hpp>
 
 int main(int argc, char** argv)
 {
@@ -32,6 +38,10 @@ int main(int argc, char** argv)
   }
   ros::Publisher pose_pub =
       node.advertise<geometry_msgs::PoseWithCovarianceStamped>(robot_pose_topic, 1);
+
+  std::shared_ptr<std::mutex> map_transform_mutex = std::make_shared<std::mutex>();
+  auto map_tf_handler = MapFrameTransformHandler(node, map_transform_mutex);
+
   tf2_ros::Buffer tf_buffer;
   tf2_ros::TransformListener listener(tf_buffer);
 
@@ -77,7 +87,7 @@ int main(int argc, char** argv)
     robot_pose_msg.header.stamp = ros::Time::now();
 
     pose_pub.publish(robot_pose_msg);
-
+    map_tf_handler.publish_transform();
     rate.sleep();
   }
   return EXIT_SUCCESS;

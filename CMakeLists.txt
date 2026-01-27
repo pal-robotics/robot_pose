@@ -11,7 +11,9 @@ find_package(catkin REQUIRED COMPONENTS
   std_msgs
   tf2
   tf2_geometry_msgs
+  geometry_msgs
   nav_msgs
+  pal_navigation_msgs
 )
 
 catkin_package()
@@ -22,8 +24,10 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++0x")
 
 include_directories(include)
 include_directories(SYSTEM ${catkin_INCLUDE_DIRS})
+include_directories(${robot_pose_INCLUDE_DIRS})
 
-add_executable(robot_pose_node 
+add_executable(robot_pose_node
+  src/map_frame_transform_handler.cpp
   src/pose_publisher.cpp
 )
 
