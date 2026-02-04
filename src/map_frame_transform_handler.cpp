@@ -7,6 +7,7 @@
 
 #include <geometry_msgs/PoseWithCovarianceStamped.h>
 #include <pal_navigation_msgs/SetTransform.h>
+#include <ros/console.h>
 #include <ros/ros.h>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.h>
 
@@ -20,7 +21,7 @@ MapFrameTransformHandler::MapFrameTransformHandler(
 {
   pub_ = nh.advertise<geometry_msgs::TransformStamped>("/map_offset", 10);
   offset_server_ = nh.advertiseService(
-    "/get_frame_to_transform", &MapFrameTransformHandler::get_frame_to_transform, this);
+    "/set_frame_to_transform", &MapFrameTransformHandler::get_frame_to_transform, this);
   {
     std::lock_guard<std::mutex> lock(*map_transform_mutex_);
     map_transform_ = std::make_shared<geometry_msgs::TransformStamped>();

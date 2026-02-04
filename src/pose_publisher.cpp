@@ -86,6 +86,7 @@ int main(int argc, char** argv)
     robot_pose_msg.header.frame_id = map_frame;
     robot_pose_msg.header.stamp = ros::Time::now();
 
+    ros::spinOnce();
     pose_pub.publish(robot_pose_msg);
     map_tf_handler.publish_transform();
     rate.sleep();
