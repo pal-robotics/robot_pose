@@ -2,6 +2,15 @@
 Changelog for package robot_pose
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Merge branch 'feat/tun/republish-map-offset' into 'gallium-devel'
+  Feat/tun/republish map offset
+  See merge request navigation/robot_pose!18
+* update map service topic
+* add map frame offset publisher
+* Contributors: Sergi Garcia, thomasung
+
 1.0.9 (2021-12-15)
 ------------------
 * Merge branch 'fix-lookup-transform' into 'erbium-devel'
