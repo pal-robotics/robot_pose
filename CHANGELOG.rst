@@ -2,8 +2,8 @@
 Changelog for package robot_pose
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+3.0.0 (2026-02-12)
+------------------
 * Merge branch 'feat/tun/republish-map-offset' into 'gallium-devel'
   Feat/tun/republish map offset
   See merge request navigation/robot_pose!18

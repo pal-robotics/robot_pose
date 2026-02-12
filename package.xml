@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <package format="2">
   <name>robot_pose</name>
-  <version>1.0.9</version>
+  <version>3.0.0</version>
   <description>The robot_pose package</description>
   <maintainer email="procopio.stein@pal-robotics.com">Procópio Stein</maintainer>
   <license>Modified BSD</license>
